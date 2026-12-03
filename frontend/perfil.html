@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro" data-cor="azul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passo - Perfil</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sb">
+    <div class="lg">Passo</div>
+    <nav>
+      <a class="nv" href="resumo.html">Resumo do dia</a>
+      <a class="nv" href="alimentacao.html">Alimentação e água</a>
+      <a class="nv" href="peso.html">Meu peso</a>
+      <a class="nv" href="perfil.html" aria-current="page">Perfil</a>
+    </nav>
+    <button class="bt sair" id="sair" type="button">Sair</button>
+  </aside>
+  <main class="mn">
+    <h1>Perfil</h1>
+    <div class="rw">
+      <div class="col">
+        <div class="card">
+          <h2>Conta</h2>
+          <form id="form-conta" novalidate>
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" autocomplete="name">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" type="email" autocomplete="email">
+            <p class="msg" id="msg-conta" role="alert"></p>
+            <div class="grupo">
+              <button class="bt" type="submit">Salvar conta</button>
+              <button class="bt gh" type="button" id="btn-senha">Alterar senha</button>
+              <a class="bt gh" href="index.html" id="trocar" style="text-decoration:none;display:inline-flex;align-items:center">Trocar de conta</a>
+              <button class="bt gh" type="button" id="btn-sair">Sair</button>
+            </div>
+          </form>
+          <form id="form-senha" hidden novalidate>
+            <label for="s-atual">Senha atual</label>
+            <input id="s-atual" type="password" autocomplete="current-password">
+            <label for="s-nova">Nova senha (mínimo 8 caracteres)</label>
+            <input id="s-nova" type="password" autocomplete="new-password">
+            <p class="msg" id="msg-senha" role="alert"></p>
+            <button class="bt" type="submit">Salvar nova senha</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Aparência</h2>
+          <span class="peq">Tema</span>
+          <div class="grupo" id="grupo-tema" style="margin-top:6px">
+            <button class="bt gh" type="button" data-tema="claro">Claro</button>
+            <button class="bt gh" type="button" data-tema="escuro">Escuro</button>
+          </div>
+          <span class="peq">Cor de fundo</span>
+          <div class="grupo" id="grupo-cor" style="margin-top:6px">
+            <button class="bt gh" type="button" data-cor="azul">Azul</button>
+            <button class="bt gh" type="button" data-cor="verde">Verde</button>
+            <button class="bt gh" type="button" data-cor="cinza">Cinza</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h2>Dados pessoais</h2>
+          <form id="form-dados" novalidate>
+            <label for="p-sexo">Informe seu sexo</label>
+            <select id="p-sexo">
+              <option value="">Não informado</option>
+              <option value="masculino">Masculino</option>
+              <option value="feminino">Feminino</option>
+            </select>
+            <label for="p-altura">Altura (cm)</label>
+            <input id="p-altura" type="number" min="100" max="250">
+            <label for="p-nasc">Data de nascimento</label>
+            <input id="p-nasc" type="date">
+            <label for="p-meta">Meta diária de calorias (opcional)</label>
+            <input id="p-meta" type="number" min="500" max="10000">
+            <p class="peq">O peso é atualizado na tela Meu peso.</p>
+            <p class="msg" id="msg-dados" role="alert"></p>
+            <button class="bt cheio" type="submit">Salvar dados</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Excluir conta</h2>
+          <p class="peq" style="margin-bottom:10px">Apaga a conta e todos os seus registros. Não dá para desfazer.</p>
+          <button class="bt perigo" type="button" id="btn-excluir">Excluir minha conta</button>
+          <form id="form-excluir" hidden novalidate style="margin-top:12px">
+            <label for="x-senha">Confirme sua senha</label>
+            <input id="x-senha" type="password" autocomplete="current-password">
+            <p class="msg" id="msg-excluir" role="alert"></p>
+            <button class="bt perigo" type="submit">Excluir para sempre</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>

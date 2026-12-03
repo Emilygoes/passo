@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro" data-cor="azul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passo - Meu peso</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sb">
+    <div class="lg">Passo</div>
+    <nav>
+      <a class="nv" href="resumo.html">Resumo do dia</a>
+      <a class="nv" href="alimentacao.html">Alimentação e água</a>
+      <a class="nv" href="peso.html" aria-current="page">Meu peso</a>
+      <a class="nv" href="perfil.html">Perfil</a>
+    </nav>
+    <button class="bt sair" id="sair" type="button">Sair</button>
+  </aside>
+  <main class="mn">
+    <div class="faixa">
+      <div><div class="peq" style="color:inherit">Meu peso</div><div class="grande" id="peso-atual">-</div></div>
+      <div>
+        <div class="peq" style="color:inherit">Minha meta</div>
+        <div class="medio" id="meta-valor">-</div>
+        <button class="bt gh mini" type="button" id="btn-meta" style="margin-top:6px">Alterar meta</button>
+      </div>
+      <form class="registro" id="form-peso" novalidate>
+        <div><label for="k-peso">Novo peso (kg)</label><input id="k-peso" type="number" step="0.1" min="20" max="300"></div>
+        <div><label for="k-data">Data</label><input id="k-data" type="date"></div>
+        <button class="bt" type="submit">Registrar peso</button>
+      </form>
+    </div>
+    <p class="msg" id="msg-peso" role="alert"></p>
+
+    <form class="card centrado" id="form-meta" hidden novalidate>
+      <h2>Minha meta de peso</h2>
+      <div class="par">
+        <div><label for="m-meta">Meta (kg)</label><input id="m-meta" type="number" step="0.1" min="20" max="300"></div>
+        <div style="flex:0 0 auto;align-self:flex-end"><button class="bt" type="submit">Salvar meta</button></div>
+        <div style="flex:0 0 auto;align-self:flex-end"><button class="bt gh" type="button" id="remover-meta">Remover meta</button></div>
+      </div>
+      <p class="msg" id="msg-meta" role="alert"></p>
+    </form>
+
+    <div class="card centrado">
+      <h2 class="centro">Progresso até a meta</h2>
+      <div class="centro"><div class="big" id="prog-texto">-</div></div>
+      <div class="bar"><i id="prog-barra" style="width:0"></i></div>
+      <p class="peq centro" id="prog-frase" style="margin-bottom:18px"></p>
+      <h2 class="centro">Evolução do peso</h2>
+      <div class="grafico"><canvas id="grafico" role="img" aria-label="Gráfico da evolução do peso"></canvas></div>
+      <p class="peq" id="grafico-aviso"></p>
+      <h2 style="margin-top:20px">Registros</h2>
+      <div id="lista-peso"></div>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/peso.js"></script>
+</body>
+</html>

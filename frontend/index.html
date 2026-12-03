@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro" data-cor="azul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passo - Entrar</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="entrada">
+<div class="entrada-painel">
+  <div class="marca">Passo</div>
+  <h1>Cadastre-se para uma vida mais saudável</h1>
+  <p>Registre passos, água e refeições e acompanhe seu progresso dia após dia.</p>
+</div>
+<main class="entrada-form">
+
+  <!-- T01: criar conta -->
+  <section class="card" id="tela-cadastro">
+    <h2>Criar conta</h2>
+    <form id="form-cadastro" novalidate>
+      <label for="c-nome">Nome</label>
+      <input id="c-nome" autocomplete="name">
+      <label for="c-email">E-mail</label>
+      <input id="c-email" type="email" autocomplete="email">
+      <label for="c-senha">Senha (mínimo 8 caracteres)</label>
+      <input id="c-senha" type="password" autocomplete="new-password">
+      <p class="msg" id="msg-cadastro" role="alert"></p>
+      <button class="bt cheio" type="submit">Continuar</button>
+    </form>
+    <p class="peq centro" style="margin-top:14px">Já tenho conta. <a href="#" id="ir-entrar">Entrar</a></p>
+  </section>
+
+  <!-- T01: entrar -->
+  <section class="card" id="tela-entrar" hidden>
+    <h2>Entrar</h2>
+    <form id="form-entrar" novalidate>
+      <label for="e-email">E-mail</label>
+      <input id="e-email" type="email" autocomplete="email">
+      <label for="e-senha">Senha</label>
+      <input id="e-senha" type="password" autocomplete="current-password">
+      <p class="msg" id="msg-entrar" role="alert"></p>
+      <button class="bt cheio" type="submit">Entrar</button>
+    </form>
+    <p class="peq centro" style="margin-top:14px">Ainda não tem conta? <a href="#" id="ir-cadastro">Criar conta</a></p>
+    <p class="peq centro"><a href="recuperar-senha.html">Esqueci minha senha</a></p>
+  </section>
+
+  <!-- T02: dados opcionais -->
+  <section class="card" id="tela-dados" hidden>
+    <p class="peq">Passo 2 de 2</p>
+    <h2>Quase lá! Para calcularmos com mais precisão, informe:</h2>
+    <form id="form-dados" novalidate>
+      <label for="d-sexo">Informe seu sexo</label>
+      <select id="d-sexo">
+        <option value="">Selecionar</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+      </select>
+      <div class="par">
+        <div><label for="d-peso">Peso (kg)</label><input id="d-peso" type="number" step="0.1" min="20" max="300"></div>
+        <div><label for="d-altura">Altura (cm)</label><input id="d-altura" type="number" min="100" max="250"></div>
+      </div>
+      <label for="d-nasc">Data de nascimento</label>
+      <input id="d-nasc" type="date">
+      <p class="peq">Tudo opcional. Você pode preencher depois no perfil.</p>
+      <p class="msg" id="msg-dados" role="alert"></p>
+      <div class="par">
+        <button class="bt" type="submit">Concluir cadastro</button>
+        <button class="bt gh" type="button" id="pular">Pular por enquanto</button>
+      </div>
+    </form>
+    <p class="peq centro" style="margin-top:14px"><a href="#" id="voltar">Voltar</a></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

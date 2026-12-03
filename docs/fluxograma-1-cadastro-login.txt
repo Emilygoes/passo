@@ -1,0 +1,37 @@
+flowchart TD
+    A([Abrir o sistema]) --> B{Já tem conta?}
+
+    B -- Não --> C[T01 Criar conta: nome, e-mail e senha]
+    C --> D{Campos preenchidos e e-mail válido?}
+    D -- Não --> D1[/Erro: preencha os campos corretamente/] --> C
+    D -- Sim --> E{Senha com 8 ou mais caracteres?}
+    E -- Não --> E1[/Erro: a senha é muito curta/] --> C
+    E -- Sim --> F{E-mail já cadastrado?}
+    F -- Sim --> F1[/Erro: este e-mail já está cadastrado/] --> C
+    F -- Não --> G[T02 Dados opcionais: sexo, peso, altura e nascimento]
+    G --> H{Preencheu os dados?}
+    H -- Pulou --> J
+    H -- Sim --> I{Valores dentro dos limites?}
+    I -- Não --> I1[/Erro: valor inválido/] --> G
+    I -- Sim --> J[Salvar conta e dados em uma única operação]
+    J --> K{Gravou com sucesso?}
+    K -- Não --> K1[/Erro: não foi possível criar a conta e nada foi salvo/] --> C
+    K -- Sim --> Z[T03 Resumo do dia]
+
+    B -- Sim --> L[T01 Entrar: e-mail e senha]
+    L --> M{E-mail e senha corretos?}
+    M -- Sim --> Z
+    M -- Não --> M1[/Erro: e-mail ou senha incorretos/] --> N{Esqueceu a senha?}
+    N -- Não --> L
+    N -- Sim --> O[Informar o e-mail]
+    O --> Q{E-mail existe?}
+    Q -- Sim --> R[Enviar link de recuperação com validade limitada]
+    Q -- Não --> R2[Nenhum e-mail é enviado]
+    R --> P[Mostrar a mesma mensagem nos dois casos]
+    R2 --> P
+    P --> W[Pessoa abre o link recebido]
+    W --> S{Link válido e ainda não usado?}
+    S -- Não --> S1[/Erro: link expirado ou já usado/] --> O
+    S -- Sim --> T[Definir nova senha com 8 ou mais caracteres]
+    T --> U[Senha atualizada e link invalidado]
+    U --> L

@@ -1,0 +1,24 @@
+flowchart TD
+    A([T04 Alimentação e água]) --> B[Digitar o nome do alimento]
+    B --> C[Buscar na base própria com a tabela TACO]
+    C --> D{Encontrou?}
+    D -- Sim --> H
+    D -- Não --> E[Buscar na API externa de alimentos]
+    E --> F{A API respondeu?}
+    F -- Não --> F1[/Aviso: a busca externa está indisponível/] --> G
+    F -- Sim --> F2{Encontrou o alimento?}
+    F2 -- Sim --> F3[Copiar o alimento para o banco com a origem] --> H
+    F2 -- Não --> G{Cadastrar alimento próprio?}
+    G -- Não --> B
+    G -- Sim --> G1[Informar nome e kcal por 100 g]
+    G1 --> G2{kcal entre 0 e 1000?}
+    G2 -- Não --> G3[/Erro: calorias inválidas/] --> G1
+    G2 -- Sim --> G4[Salvar alimento próprio] --> H
+
+    H[Informar quantidade em gramas, refeição e data] --> I{Quantidade maior que 0 e data não futura?}
+    I -- Não --> I1[/Erro: quantidade ou data inválida/] --> H
+    I -- Sim --> J[Salvar o registro alimentar]
+    J --> K{Gravou com sucesso?}
+    K -- Não --> K1[/Erro: não foi possível salvar, tente de novo/] --> H
+    K -- Sim --> L[Mostrar na lista do dia e atualizar o saldo na T03]
+    L --> M([Fim])

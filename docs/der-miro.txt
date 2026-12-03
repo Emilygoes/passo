@@ -1,0 +1,70 @@
+erDiagram
+    USUARIO ||--o{ REGISTRO_PASSOS : registra
+    USUARIO ||--o{ REGISTRO_AGUA : bebe
+    USUARIO ||--o{ REGISTRO_PESO : pesa
+    USUARIO ||--o{ REGISTRO_ALIMENTAR : come
+    USUARIO |o--o{ ALIMENTO : cadastra
+    ALIMENTO ||--o{ REGISTRO_ALIMENTAR : compoe
+    USUARIO ||--o{ RECUPERACAO_SENHA : solicita
+
+    USUARIO {
+        int id_usuario PK
+        varchar nome
+        varchar email UK
+        varchar senha_hash
+        enum sexo "opcional"
+        smallint altura_cm "opcional"
+        date data_nascimento "opcional"
+        smallint meta_kcal_dia "opcional"
+        decimal meta_peso_kg "opcional"
+        enum tema
+        enum cor_fundo
+        datetime criado_em
+    }
+    REGISTRO_PASSOS {
+        int id_passos PK
+        int id_usuario FK
+        int quantidade
+        date data_registro
+        smallint duracao_min "opcional"
+        datetime criado_em
+    }
+    REGISTRO_AGUA {
+        int id_agua PK
+        int id_usuario FK
+        smallint quantidade_ml
+        datetime data_hora
+    }
+    REGISTRO_PESO {
+        int id_peso PK
+        int id_usuario FK
+        decimal peso_kg
+        date data_registro
+    }
+    ALIMENTO {
+        int id_alimento PK
+        varchar nome
+        enum fonte
+        varchar id_externo "opcional"
+        decimal kcal_100g
+        decimal proteina_100g "opcional"
+        decimal carboidrato_100g "opcional"
+        decimal gordura_100g "opcional"
+        boolean ativo
+        int id_usuario FK "opcional"
+    }
+    REGISTRO_ALIMENTAR {
+        int id_registro PK
+        int id_usuario FK
+        int id_alimento FK
+        decimal quantidade_g
+        enum refeicao
+        datetime data_hora
+    }
+    RECUPERACAO_SENHA {
+        int id_recuperacao PK
+        int id_usuario FK
+        varchar codigo_hash
+        datetime expira_em
+        datetime usado_em "opcional"
+    }

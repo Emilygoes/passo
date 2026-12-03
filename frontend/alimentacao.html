@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro" data-cor="azul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passo - Alimentação e água</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sb">
+    <div class="lg">Passo</div>
+    <nav>
+      <a class="nv" href="resumo.html">Resumo do dia</a>
+      <a class="nv" href="alimentacao.html" aria-current="page">Alimentação e água</a>
+      <a class="nv" href="peso.html">Meu peso</a>
+      <a class="nv" href="perfil.html">Perfil</a>
+    </nav>
+    <button class="bt sair" id="sair" type="button">Sair</button>
+  </aside>
+  <main class="mn">
+    <div class="topo">
+      <h1>Alimentação e água</h1>
+      <div><label for="dia">Dia</label><input id="dia" type="date" style="margin:0"></div>
+    </div>
+    <div class="rw">
+      <div class="card">
+        <h2 id="titulo-alimento">Registrar alimento</h2>
+        <label for="busca">Alimento</label>
+        <div class="par">
+          <div><input id="busca" placeholder="Buscar alimento, ex.: arroz" autocomplete="off"></div>
+          <div style="flex:0 0 auto"><button class="bt" id="btn-buscar" type="button">Buscar</button></div>
+        </div>
+        <p class="peq" id="aviso-busca"></p>
+        <div class="resultados" id="resultados" hidden></div>
+        <div class="escolhido" id="escolhido" hidden></div>
+        <p class="peq"><a href="#" id="btn-proprio">Não achou? Cadastre um alimento seu</a></p>
+        <form id="form-proprio" hidden novalidate>
+          <div class="par">
+            <div><label for="o-nome">Nome do alimento</label><input id="o-nome"></div>
+            <div><label for="o-kcal">kcal por 100 g</label><input id="o-kcal" type="number" min="0" max="1000" step="0.1"></div>
+          </div>
+          <p class="msg" id="msg-proprio" role="alert"></p>
+          <button class="bt gh" type="submit">Salvar alimento próprio</button>
+        </form>
+        <form id="form-refeicao" novalidate style="margin-top:12px">
+          <div class="par">
+            <div><label for="r-g">Quantidade (g)</label><input id="r-g" type="number" min="1" step="1"></div>
+            <div>
+              <label for="r-ref">Refeição</label>
+              <select id="r-ref">
+                <option value="cafe">Café da manhã</option>
+                <option value="almoco">Almoço</option>
+                <option value="jantar">Jantar</option>
+                <option value="lanche">Lanche</option>
+              </select>
+            </div>
+          </div>
+          <label for="r-data">Data</label>
+          <input id="r-data" type="date">
+          <p class="msg" id="msg-refeicao" role="alert"></p>
+          <button class="bt cheio" id="r-go" type="submit">Salvar alimento</button>
+          <button class="bt gh cheio" id="r-cancelar" type="button" hidden style="margin-top:8px">Cancelar edição</button>
+        </form>
+        <h2 style="margin-top:22px">Do dia: <span class="peq" id="total-kcal"></span></h2>
+        <div id="lista-refeicoes"></div>
+      </div>
+
+      <div class="card lateral" style="align-self:flex-start">
+        <h2 id="titulo-agua">Água</h2>
+        <span class="peq">Total do dia</span>
+        <div class="big agua-total" id="total-agua">0 ml</div>
+        <div class="grupo" style="margin-top:14px">
+          <button class="bt gh" type="button" data-ml="200">200 ml</button>
+          <button class="bt gh" type="button" data-ml="300">300 ml</button>
+          <button class="bt gh" type="button" data-ml="500">500 ml</button>
+        </div>
+        <form id="form-agua" novalidate>
+          <label for="w-ml">Quantidade em ml (50 a 2.000)</label>
+          <input id="w-ml" type="number" min="50" max="2000" step="1">
+          <label for="w-data">Data</label>
+          <input id="w-data" type="date">
+          <p class="msg" id="msg-agua" role="alert"></p>
+          <button class="bt cheio" id="w-go" type="submit">Salvar água</button>
+          <button class="bt gh cheio" id="w-cancelar" type="button" hidden style="margin-top:8px">Cancelar edição</button>
+        </form>
+        <div id="lista-agua" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/alimentacao.js"></script>
+</body>
+</html>

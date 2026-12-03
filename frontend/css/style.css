@@ -1,0 +1,149 @@
+/* ==========================================================
+   PASSO - estilo para computador
+   Para mudar as cores, mexa nas variáveis logo abaixo.
+   O JavaScript troca html[data-tema] (claro/escuro) e
+   html[data-cor] (azul/verde/cinza) conforme o perfil.
+   ========================================================== */
+[hidden] { display: none !important; }
+
+/* ---------- Cores: tema claro, fundo AZUL (padrão) ---------- */
+:root {
+  --bg: #D3EBF1;  --card: #F2FAFC;  --campo: #E6F4F8;
+  --ink: #0B3A4F; --mute: #3F6577;  --line: #A8D2DE;
+  --primary: #0E7C9B; --on-primary: #FFFFFF;
+  --side: #0B5C7A; --side-ink: #D6EEF5; --side-on: #E4F4F8; --side-on-ink: #0B5C7A;
+  --agua: #2A6FC4; --erro: #B3261E; --ok: #0B6A86; --link: #0B6A86;
+  --tile1: #CFEAF1; --tile2: #B5DDE9; --tile3: #9CD0E0;
+  --raio: 16px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* ---------- Fundo VERDE ---------- */
+:root[data-cor="verde"] {
+  --bg: #D6EEE3; --card: #F3FBF7; --campo: #E5F5EC; --ink: #0E3B2D; --mute: #3F6B5A; --line: #A9D6C2;
+  --primary: #1B7F5F; --side: #0F5C45; --side-ink: #D5EFE2; --side-on: #E3F5EC; --side-on-ink: #0F5C45;
+  --ok: #0F6A4E; --link: #0F6A4E; --tile1: #CDEBDD; --tile2: #B3E0CB; --tile3: #98D3B8;
+}
+/* ---------- Fundo CINZA ---------- */
+:root[data-cor="cinza"] {
+  --bg: #E1E5EA; --card: #F5F7FA; --campo: #E9EDF2; --ink: #1F2933; --mute: #52606D; --line: #C5CCD3;
+  --primary: #52606D; --side: #323F4B; --side-ink: #D9E2EC; --side-on: #E9EDF2; --side-on-ink: #323F4B;
+  --ok: #3E4C59; --link: #3E4C59; --tile1: #DCE2E8; --tile2: #CBD3DB; --tile3: #B8C2CC;
+}
+/* ---------- Tema ESCURO (a cor escolhida vira o destaque) ---------- */
+:root[data-tema="escuro"] {
+  --bg: #0B1F29; --card: #12303D; --campo: #0E2631; --ink: #E3F2F7; --mute: #9CC0CE; --line: #1F4757;
+  --primary: #35B4D6; --on-primary: #04202B; --side: #08171E; --side-ink: #9CC0CE; --side-on: #12303D; --side-on-ink: #E3F2F7;
+  --agua: #6CA8F0; --erro: #F2B8B5; --ok: #7FD6EC; --link: #7FD6EC;
+  --tile1: #12303D; --tile2: #17384A; --tile3: #1C4257;
+}
+:root[data-tema="escuro"][data-cor="verde"] { --primary: #4CC9A0; --ok: #8EE0C2; --link: #8EE0C2; }
+:root[data-tema="escuro"][data-cor="cinza"] { --primary: #9FB3C8; --ok: #C5D3E0; --link: #C5D3E0; }
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.45; }
+h1 { font-size: 28px; }
+h2 { font-size: 17px; margin-bottom: 14px; }
+a { color: var(--link); }
+.peq { font-size: 13px; color: var(--mute); }
+.centro { text-align: center; }
+.big { font-size: 30px; font-weight: 700; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Estrutura com menu lateral ---------- */
+.app { display: flex; min-height: 100vh; }
+.sb { width: 230px; flex: none; background: var(--side); padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+.lg { font-weight: 700; font-size: 24px; color: #fff; margin: 0 8px 18px; }
+.sb nav { display: flex; flex-direction: column; gap: 6px; }
+.nv { padding: 10px 12px; border-radius: 10px; color: var(--side-ink); text-decoration: none; }
+.nv[aria-current="page"] { background: var(--side-on); color: var(--side-on-ink); font-weight: 600; }
+.sair { margin-top: auto; background: transparent; border: 1px solid var(--side-ink); color: var(--side-ink); }
+.mn { flex: 1; min-width: 0; padding: 32px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; }
+.topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Cartões, grades e formulários ---------- */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--raio); padding: 20px; }
+.rw { display: flex; gap: 20px; flex-wrap: wrap; }
+.rw > * { flex: 1; min-width: 220px; }
+.lateral { flex: 0 0 360px; min-width: 300px; }
+.col { display: flex; flex-direction: column; gap: 20px; }
+label { display: block; font-size: 13px; color: var(--mute); margin-bottom: 4px; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--campo); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 44px; margin-bottom: 12px; }
+.par { display: flex; gap: 12px; }
+.par > div { flex: 1; min-width: 0; }
+
+/* ---------- Botões ---------- */
+.bt { font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; border: 0; border-radius: 10px; padding: 12px 18px; min-height: 44px; background: var(--primary); color: var(--on-primary); }
+.bt.gh { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.bt.on { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.bt.perigo { background: var(--erro); color: #fff; }
+.bt.mini { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+.cheio { width: 100%; }
+.grupo { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.msg { min-height: 1.3em; margin: -4px 0 10px; font-size: 14px; color: var(--erro); }
+.msg.ok { color: var(--ok); }
+
+/* ---------- Telas de entrada ---------- */
+body.entrada { display: flex; min-height: 100vh; }
+.entrada-painel { flex: 1; background: var(--side); color: #fff; padding: 64px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.entrada-painel .marca { font-weight: 700; font-size: 26px; }
+.entrada-painel h1 { font-size: 44px; line-height: 1.1; max-width: 460px; }
+.entrada-painel p { font-size: 18px; max-width: 420px; }
+.entrada-form { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; }
+.entrada-form .card { width: 100%; max-width: 440px; }
+.entrada-form .peq { margin-bottom: 10px; }
+
+/* ---------- Números do dia ---------- */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tile { border-radius: 14px; padding: 16px; background: var(--tile1); }
+.tile:nth-child(1) { background: var(--primary); color: var(--on-primary); }
+.tile:nth-child(3) { background: var(--tile2); }
+.tile:nth-child(4) { background: var(--tile3); }
+.tile span { font-size: 13px; }
+.saldo { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+.saldo h2 { margin: 0; }
+.saldo .big { font-size: 28px; }
+.saldo .destaque { color: var(--primary); }
+.grafico { position: relative; height: 270px; }
+
+/* ---------- Listas e barras ---------- */
+.li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.li:last-child { border-bottom: 0; }
+.li > :first-child { flex: 1; min-width: 0; }
+.acoes { display: flex; gap: 6px; }
+.vazio { color: var(--mute); padding: 8px 0; }
+.bar { height: 10px; border-radius: 5px; background: var(--line); margin: 12px 0 8px; }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--primary); }
+.bar.agua i { background: var(--agua); }
+.agua-total { color: var(--agua); }
+
+/* ---------- Busca de alimentos ---------- */
+.resultados { max-height: 220px; overflow-y: auto; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.resultados .li { padding: 8px 12px; cursor: pointer; }
+.resultados .li:hover { background: var(--campo); }
+.escolhido { background: var(--campo); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+
+/* ---------- Meu peso ---------- */
+.faixa { background: var(--primary); color: var(--on-primary); border-radius: var(--raio); padding: 24px 28px; display: flex; gap: 36px; align-items: flex-end; flex-wrap: wrap; }
+.faixa label { color: inherit; }
+.faixa input { margin: 0; width: 140px; }
+.faixa .bt { background: var(--ink); color: var(--bg); }
+.faixa .bt.gh { background: var(--card); color: var(--ink); }
+.faixa .grande { font-size: 44px; font-weight: 700; line-height: 1.1; }
+.faixa .medio { font-size: 30px; font-weight: 700; }
+.faixa .registro { display: flex; gap: 10px; align-items: flex-end; margin-left: auto; flex-wrap: wrap; }
+.centrado { width: 100%; max-width: 780px; align-self: center; }
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 900px) {
+  .app { flex-direction: column; }
+  .sb { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .lg { margin: 0 12px 0 0; }
+  .sb nav { flex-direction: row; flex-wrap: wrap; }
+  .sair { margin: 0 0 0 auto; }
+  .mn { padding: 20px; }
+  body.entrada { flex-direction: column; }
+  .entrada-painel { padding: 32px; }
+  .entrada-painel h1 { font-size: 32px; }
+  .lateral { flex-basis: auto; }
+}

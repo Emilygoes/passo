@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro" data-cor="azul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passo - Resumo do dia</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sb">
+    <div class="lg">Passo</div>
+    <nav>
+      <a class="nv" href="resumo.html" aria-current="page">Resumo do dia</a>
+      <a class="nv" href="alimentacao.html">Alimentação e água</a>
+      <a class="nv" href="peso.html">Meu peso</a>
+      <a class="nv" href="perfil.html">Perfil</a>
+    </nav>
+    <button class="bt sair" id="sair" type="button">Sair</button>
+  </aside>
+  <main class="mn">
+    <div class="topo">
+      <div><h1>Resumo do dia</h1><span class="peq" id="data-hoje"></span></div>
+    </div>
+
+    <div class="card saldo">
+      <h2>Saldo do dia</h2>
+      <div><span class="peq">Consumidas</span><div class="big" id="s-in">0</div></div>
+      <div><span class="peq">Gasto total (basal + caminhada)</span><div class="big" id="s-out">0</div></div>
+      <div><span class="peq">Saldo</span><div class="big destaque" id="s-net">0</div></div>
+      <span class="peq" style="margin-left:auto">Cálculo do dia inteiro (kcal)</span>
+    </div>
+    <p class="peq" id="s-aviso"></p>
+
+    <div class="rw">
+      <div class="card lateral">
+        <h2 id="titulo-passos">Registrar passos</h2>
+        <form id="form-passos" novalidate>
+          <label for="p-qtd">Quantidade de passos</label>
+          <input id="p-qtd" type="number" min="1" step="1">
+          <label for="p-data">Data</label>
+          <input id="p-data" type="date">
+          <label for="p-dur">Duração em minutos (opcional)</label>
+          <input id="p-dur" type="number" min="1" step="1">
+          <p class="msg" id="p-msg" role="alert"></p>
+          <button class="bt cheio" id="p-go" type="submit">Salvar passos</button>
+          <button class="bt gh cheio" id="p-cancelar" type="button" hidden style="margin-top:8px">Cancelar edição</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Sua caminhada hoje</h2>
+        <div class="tiles">
+          <div class="tile"><span>Passos hoje</span><div class="big" id="t-passos">0</div></div>
+          <div class="tile"><span>Distância</span><div class="big" id="t-km">0 km</div></div>
+          <div class="tile"><span>Tempo caminhando</span><div class="big" id="t-min">0 min</div></div>
+          <div class="tile"><span>Calorias gastas andando</span><div class="big" id="t-kcal">0 kcal</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Histórico de passos</h2>
+      <div class="grupo" id="abas">
+        <button class="bt gh" type="button" data-p="dia">Dia</button>
+        <button class="bt on" type="button" data-p="semana">Semana</button>
+        <button class="bt gh" type="button" data-p="mes">Mês</button>
+        <button class="bt gh" type="button" data-p="ano">Ano</button>
+      </div>
+      <div class="grafico"><canvas id="grafico" role="img" aria-label="Gráfico de passos"></canvas></div>
+      <p class="peq" id="grafico-aviso"></p>
+      <h2 style="margin-top:20px">Registros recentes</h2>
+      <div id="lista-passos"></div>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/resumo.js"></script>
+</body>
+</html>

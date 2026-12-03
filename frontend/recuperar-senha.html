@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro" data-cor="azul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passo - Recuperar senha</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="entrada">
+<div class="entrada-painel">
+  <div class="marca">Passo</div>
+  <h1>Vamos recuperar o seu acesso</h1>
+  <p>Enviaremos um link para o seu e-mail. Ele vale por tempo limitado e só pode ser usado uma vez.</p>
+</div>
+<main class="entrada-form">
+  <section class="card" id="tela-pedir">
+    <h2>Esqueci minha senha</h2>
+    <form id="form-pedir" novalidate>
+      <label for="r-email">E-mail da conta</label>
+      <input id="r-email" type="email" autocomplete="email">
+      <p class="msg" id="msg-pedir" role="alert"></p>
+      <button class="bt cheio" type="submit">Enviar link</button>
+    </form>
+    <p class="peq centro" style="margin-top:14px"><a href="index.html">Voltar para entrar</a></p>
+  </section>
+  <section class="card" id="tela-nova" hidden>
+    <h2>Criar uma nova senha</h2>
+    <form id="form-nova" novalidate>
+      <label for="n-senha">Nova senha (mínimo 8 caracteres)</label>
+      <input id="n-senha" type="password" autocomplete="new-password">
+      <p class="msg" id="msg-nova" role="alert"></p>
+      <button class="bt cheio" type="submit">Salvar nova senha</button>
+    </form>
+    <p class="peq centro" style="margin-top:14px"><a href="index.html">Voltar para entrar</a></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/recuperar.js"></script>
+</body>
+</html>

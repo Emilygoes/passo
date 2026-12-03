@@ -1,0 +1,17 @@
+# Senhas e chaves: NUNCA vão para o GitHub
+.env
+**/.env
+
+# Ambiente virtual e arquivos temporários do Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Arquivos do editor e do sistema
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Dados que você baixar e não quer publicar
+*.csv
