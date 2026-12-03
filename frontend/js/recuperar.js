@@ -7,8 +7,8 @@ $("form-pedir").onsubmit = async e => {
   const email = $("r-email").value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) return dizer("msg-pedir", "Digite um e-mail válido.");
   try {
-    const r = await api("/auth/recuperar", { metodo: "POST", auth: false,
-  corpo: { email, site: location.origin + location.pathname.replace(/[^/]*$/, "") } });
+    const r = await api("/auth/recuperar", { metodo: "POST", corpo: { email }, auth: false });
+    dizer("msg-pedir", r.mensagem, true);
   } catch (err) { dizer("msg-pedir", err.message); }
 };
 
